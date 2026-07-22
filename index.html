@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>zior — Full-Stack Developer, Penang</title>
+<meta name="description" content="Full-stack developer in Penang. Building web apps that get real use, not just demos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #1B1B1D;
+    --paper: #F2E9D8;
+    --ink: #1F3D3B;
+    --ink-light: #2E5450;
+    --stamp: #A63D40;
+    --charcoal-text: #262421;
+    --muted: #8B8680;
+    --line: rgba(242,233,216,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--paper);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  .mono{font-family:'Space Mono', monospace;}
+  a{color:inherit;text-decoration:none;}
+
+  ::selection{background:var(--stamp); color:var(--paper);}
+
+  /* Focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--stamp);
+    outline-offset:3px;
+  }
+
+  .wrap{max-width:1040px; margin:0 auto; padding:0 28px;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(27,27,29,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .logo{font-family:'Space Mono',monospace; font-weight:700; font-size:15px; letter-spacing:0.5px;}
+  .logo span{color:var(--stamp);}
+  .navlinks{display:flex; gap:28px; font-size:14px; font-family:'Space Mono',monospace;}
+  .navlinks a{opacity:0.75; transition:opacity .2s;}
+  .navlinks a:hover{opacity:1;}
+
+  /* HERO */
+  .hero{
+    padding:110px 0 90px;
+    position:relative;
+  }
+  .queue-label{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'Space Mono',monospace; font-size:12px; letter-spacing:2px;
+    color:var(--muted); text-transform:uppercase;
+    margin-bottom:28px;
+  }
+  .queue-label::before{
+    content:''; width:7px; height:7px; border-radius:50%;
+    background:#7FBF9E; box-shadow:0 0 8px #7FBF9E;
+    display:inline-block;
+  }
+  .ticket-number{
+    font-family:'Space Mono',monospace;
+    font-size:clamp(64px, 12vw, 130px);
+    font-weight:700;
+    line-height:0.9;
+    color:var(--paper);
+    letter-spacing:-2px;
+  }
+  .ticket-number .zero{color:var(--muted);}
+  h1{
+    font-size:clamp(30px, 4.2vw, 52px);
+    font-weight:600;
+    max-width:820px;
+    margin:24px 0 22px;
+    letter-spacing:-0.5px;
+  }
+  .hero p.sub{
+    font-size:17px;
+    color:#D8D0BC;
+    max-width:560px;
+    margin-bottom:36px;
+  }
+  .hero-ctas{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 24px;
+    font-family:'Space Mono',monospace;
+    font-size:14px;
+    border-radius:3px;
+    border:1px solid var(--line);
+    transition:all .2s;
+  }
+  .btn-primary{background:var(--stamp); color:var(--paper); border-color:var(--stamp);}
+  .btn-primary:hover{background:#8f3336;}
+  .btn-ghost:hover{border-color:var(--paper);}
+
+  /* SECTION LABEL */
+  .section-label{
+    font-family:'Space Mono',monospace;
+    font-size:13px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--muted);
+    display:flex; align-items:center; gap:14px;
+    margin-bottom:36px;
+  }
+  .section-label::after{
+    content:''; flex:1; height:1px; background:var(--line);
+  }
+
+  section{padding:70px 0;}
+  section#work{border-top:1px solid var(--line);}
+
+  /* TICKET STUB CARD */
+  .stub{
+    background:var(--paper);
+    color:var(--charcoal-text);
+    border-radius:4px;
+    position:relative;
+    padding:0;
+    margin-bottom:20px;
+    box-shadow:0 20px 40px -20px rgba(0,0,0,0.5);
+  }
+  .stub-top{
+    padding:30px 34px 24px;
+    display:flex; justify-content:space-between; align-items:flex-start; gap:20px;
+    flex-wrap:wrap;
+  }
+  .stub-eyebrow{
+    font-family:'Space Mono',monospace; font-size:12px; letter-spacing:1.5px;
+    color:var(--ink); text-transform:uppercase; margin-bottom:8px;
+  }
+  .stub h3{font-size:26px; font-weight:600; margin-bottom:10px; color:var(--charcoal-text);}
+  .stub .status{
+    font-family:'Space Mono',monospace; font-size:12px;
+    background:var(--ink); color:var(--paper);
+    padding:6px 12px; border-radius:2px; white-space:nowrap;
+  }
+  .stub-desc{padding:0 34px; font-size:15px; color:#4A463F; max-width:640px; margin-bottom:22px;}
+
+  .perforation{
+    height:0; border-top:2px dashed rgba(31,61,59,0.25);
+    margin:0 34px;
+    position:relative;
+  }
+  .perforation::before, .perforation::after{
+    content:''; position:absolute; top:-10px; width:20px; height:20px;
+    background:var(--bg); border-radius:50%;
+  }
+  .perforation::before{left:-44px;}
+  .perforation::after{right:-44px;}
+
+  .stub-bottom{padding:24px 34px 32px;}
+  .fix-list{list-style:none; display:grid; gap:10px; margin-bottom:22px;}
+  .fix-list li{
+    font-size:14px; color:#4A463F;
+    display:flex; gap:10px; align-items:flex-start;
+  }
+  .fix-list li::before{
+    content:'✓'; font-family:'Space Mono',monospace; color:var(--ink);
+    font-weight:700; flex-shrink:0;
+  }
+  .stack-row{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px;}
+  .chip{
+    font-family:'Space Mono',monospace; font-size:12px;
+    border:1px solid rgba(31,61,59,0.3);
+    padding:5px 11px; border-radius:20px; color:var(--ink);
+  }
+  .stub-links{display:flex; gap:14px; flex-wrap:wrap;}
+  .stub-links a{
+    font-family:'Space Mono',monospace; font-size:13px;
+    color:var(--ink); border-bottom:1px solid var(--ink);
+    padding-bottom:2px;
+  }
+
+  /* upcoming project placeholder */
+  .stub.upcoming{opacity:0.55;}
+  .stub.upcoming .stub-desc{margin-bottom:32px;}
+
+  /* SKILLS */
+  .skills-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
+    gap:1px; background:var(--line);
+    border:1px solid var(--line);
+  }
+  .skill-cell{
+    background:var(--bg); padding:26px;
+  }
+  .skill-cell .cat{
+    font-family:'Space Mono',monospace; font-size:12px; letter-spacing:1.5px;
+    color:var(--stamp); text-transform:uppercase; margin-bottom:12px;
+  }
+  .skill-cell ul{list-style:none;}
+  .skill-cell li{font-size:14.5px; color:#D8D0BC; padding:3px 0;}
+
+  /* CONTACT */
+  #contact{border-top:1px solid var(--line);}
+  .contact-card{
+    background:var(--ink);
+    border-radius:6px;
+    padding:52px 40px;
+    text-align:left;
+    position:relative;
+    overflow:hidden;
+  }
+  .contact-card h2{
+    font-size:clamp(26px,4vw,38px); margin-bottom:14px; font-weight:600;
+  }
+  .contact-card p{color:#C7D9D4; max-width:480px; margin-bottom:30px; font-size:15.5px;}
+  .contact-links{display:flex; gap:16px; flex-wrap:wrap;}
+  .contact-links a{
+    font-family:'Space Mono',monospace; font-size:14px;
+    background:var(--paper); color:var(--ink);
+    padding:13px 22px; border-radius:3px;
+    transition:transform .15s;
+  }
+  .contact-links a:hover{transform:translateY(-2px);}
+
+  footer{
+    padding:30px 0 50px;
+    font-family:'Space Mono',monospace; font-size:12px; color:var(--muted);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+
+  @media (max-width:640px){
+    .stub-top{flex-direction:column;}
+    .perforation::before{left:-24px;}
+    .perforation::after{right:-24px;}
+    .hero{padding:70px 0 60px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">ZIOR<span>.</span>DEV</div>
+    <div class="navlinks">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="queue-label">Now serving</div>
+    <div class="ticket-number"><span class="zero">00</span>1</div>
+    <h1>I build web apps that get used, not just demoed.</h1>
+    <p class="sub">Full-stack developer based in Penang. I ship real products — from database security to production deploys — and I test them with real users before calling them done.</p>
+    <div class="hero-ctas">
+      <a href="#work" class="btn btn-primary">See the work →</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-label">Case file no. 01</div>
+
+    <div class="stub">
+      <div class="stub-top">
+        <div>
+          <div class="stub-eyebrow">Live product · Café tech</div>
+          <h3>Qafé — Queue &amp; Reservation Platform</h3>
+        </div>
+        <div class="status">SHIPPED &amp; LIVE</div>
+      </div>
+      <p class="stub-desc">A two-sided web app for cafés to manage queues, reservations, and pre-orders — built for the Penang café scene. Taken from a rough starting codebase all the way to a live, security-audited deployment with real third-party user testing.</p>
+
+      <div class="perforation"></div>
+
+      <div class="stub-bottom">
+        <div class="fix-list">
+          <li>Closed a client-side price-tampering hole with a database-level trigger, so prices can't be faked from the browser</li>
+          <li>Fixed a double-booking bug with a capacity-check trigger on reservations</li>
+          <li>Found and patched a self-service role escalation exploit before it reached production</li>
+          <li>Diagnosed and killed an infinite loop that was silently flooding the backend with requests</li>
+          <li>Ran full end-to-end testing across admin, owner, and customer roles — including a real outside tester</li>
+        </div>
+        <div class="stack-row">
+          <span class="chip">React</span>
+          <span class="chip">TypeScript</span>
+          <span class="chip">Vite</span>
+          <span class="chip">Supabase / Postgres</span>
+          <span class="chip">Netlify</span>
+        </div>
+        <div class="stub-links">
+          <a href="https://qafe.netlify.app" target="_blank" rel="noopener">View live app ↗</a>
+          <a href="https://github.com/zior1ry/qafeclaude" target="_blank" rel="noopener">View source ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="stub upcoming">
+      <div class="stub-top">
+        <div>
+          <div class="stub-eyebrow">In the works</div>
+          <h3>Case file no. 02 — coming soon</h3>
+        </div>
+        <div class="status">BUILDING</div>
+      </div>
+      <p class="stub-desc">Next up: something that proves a different skill set — automation, an API integration, or an AI-driven tool. Check back soon.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-label">Toolbox</div>
+    <div class="skills-grid">
+      <div class="skill-cell">
+        <div class="cat">Frontend</div>
+        <ul>
+          <li>React</li>
+          <li>TypeScript</li>
+          <li>Vite</li>
+        </ul>
+      </div>
+      <div class="skill-cell">
+        <div class="cat">Backend &amp; Data</div>
+        <ul>
+          <li>Supabase</li>
+          <li>PostgreSQL</li>
+          <li>Row-level security &amp; triggers</li>
+        </ul>
+      </div>
+      <div class="skill-cell">
+        <div class="cat">Ops</div>
+        <ul>
+          <li>Netlify deployment</li>
+          <li>Git / GitHub</li>
+          <li>Environment &amp; auth config</li>
+        </ul>
+      </div>
+      <div class="skill-cell">
+        <div class="cat">Practice</div>
+        <ul>
+          <li>Security auditing</li>
+          <li>End-to-end user testing</li>
+          <li>Shipping to real users</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-card">
+      <h2>Got something to build?</h2>
+      <p>Open to freelance work, small business tools, or full-stack projects. Based in Penang, working remotely too.</p>
+      <div class="contact-links">
+        <a href="mailto:youremail@example.com">Email me ↗</a>
+        <a href="https://github.com/zior1ry" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:10px;">
+    <span>© 2026 zior · Penang, Malaysia</span>
+    <span>Built with React energy, shipped as plain HTML</span>
+  </div>
+</footer>
+
+</body>
+</html>
